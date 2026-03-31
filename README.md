@@ -150,6 +150,11 @@ vagrant up
 # Заходим на manager
 vagrant ssh manager01
 
+#Создаем внешнюю оверлейная сеть
+docker network create --driver overlay --attachable app-network
+
+docker network create --driver overlay --attachable monitoring-network
+
 # Развёртываем стек приложения (с метриками)
 docker stack deploy -c docker-compose.swarm.yml app
 

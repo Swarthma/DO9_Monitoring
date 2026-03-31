@@ -26,6 +26,7 @@
 - [**Отчёт о выполнении**](src/report.md) - подробный отчёт с описанием всех этапов и скриншотами
 
 ## 🏗️ Структура проекта
+```
 DO9_Monitoring/
 ├── README.md
 ├── docs/
@@ -73,7 +74,7 @@ DO9_Monitoring/
 │ ├── application_tests.postman_collection.json
 │ ├── monitoring_env.json
 │ └── Monitoring DashboardV3.json # Готовый дашборд Grafana
-
+```
 ## 🛠️ Выполненные задачи
 
 ### ✅ **Part 1. Получение метрик и логов**

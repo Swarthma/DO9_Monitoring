@@ -1,0 +1,31 @@
+global:
+  smtp_smarthost: 'smtp.gmail.com:587'
+  smtp_from: 'linar.9207@gmail.com'
+  smtp_auth_username: 'linar.9207@gmail.com'
+  smtp_auth_password: 'ilso ygtr pxus bumc'
+  smtp_require_tls: true
+
+route:
+  group_by: ['alertname']
+  group_wait: 5s
+  group_interval: 1m
+  repeat_interval: 4h
+  receiver: 'email-telegram'
+
+receivers:
+  - name: 'email-telegram'
+    email_configs:
+      - to: 'linar.9207@gmail.com'
+        send_resolved: true
+    telegram_configs:
+      - bot_token: '8210914817:AAGFj3lsqg0IQwFueUR9HkykqXchHM8EI_c'
+        chat_id: 234681525
+        send_resolved: true
+        parse_mode: 'HTML'
+        message: |
+          <b>[Alertmanager]</b>
+          {{ range .Alerts }}
+          <b>Status:</b> {{ .Status | toUpper }}
+          <b>Alert:</b> {{ .Labels.alertname }}
+          <b>Summary:</b> {{ .Annotations.summary }}
+          {{ end }}

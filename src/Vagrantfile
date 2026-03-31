@@ -1,0 +1,49 @@
+# -*- mode: ruby -*-
+# vi: set ft=ruby :
+
+Vagrant.configure("2") do |config|
+  # Используем официальный образ Ubuntu 22.04
+  config.vm.box = "ubuntu/jammy64"
+  config.vm.box_check_update = false
+
+  # Общие настройки для всех машин
+  config.vm.provider "virtualbox" do |vb|
+    vb.gui = false
+    vb.memory = "4096"   
+    vb.cpus = 2          
+  end
+
+ # Имя manager01
+  config.vm.define "manager01" do |manager|
+   manager.vm.hostname = "manager01"
+   manager.vm.network "private_network", ip: "192.168.56.10"
+  
+   # Установка Docker + инициализация Swarm
+   manager.vm.provision "shell", path: "swarm/manager.sh"
+ end
+
+# Имя worker01
+config.vm.define "worker01" do |worker|
+  worker.vm.hostname = "worker01"
+  worker.vm.network "private_network", ip: "192.168.56.11"
+ 
+  # Установка Docker + инициализация Swarm
+  worker.vm.provision "shell", path: "swarm/worker.sh"
+end
+# Имя worker2
+config.vm.define "worker2" do |worker|
+  worker.vm.hostname = "workerr02"
+  worker.vm.network "private_network", ip: "192.168.56.12"
+ 
+  # Установка Docker + инициализация Swarm
+  worker.vm.provision "shell", path: "swarm/worker.sh"
+end
+ 
+
+
+  # Провижининг:
+  config.vm.provision "shell", inline: <<-SHELL
+    # Обновление пакетов
+    apt-get update
+  SHELL
+end

@@ -1,0 +1,29 @@
+groups:
+  - name: critical_events
+    rules:
+      - alert: LowFreeMemory
+        expr: node_memory_MemFree_bytes < 104857600
+        for: 2m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Свободная память на {{ $labels.instance }} ниже 100 МБ"
+          description: "На узле {{ $labels.instance }} осталось только {{ $value | humanize1024 }} свободной памяти."
+
+      - alert: HighMemoryUsage
+        expr: container_memory_working_set_bytes{container_label_com_docker_stack_namespace="app"} > 1073741824
+        for: 2m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Использование памяти контейнера превысило 1 ГБ"
+          description: "Контейнер {{ $labels.container_label_com_docker_swarm_service_name }} использует {{ $value | humanize1024 }} памяти."
+
+      - alert: HighCPUUsage
+        expr: rate(container_cpu_usage_seconds_total{container_label_com_docker_stack_namespace="app"}[1m]) > 0.1
+        for: 2m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Высокая загрузка CPU"
+          description: "Загрузка CPU контейнера {{ $labels.container_label_com_docker_swarm_service_name }} составляет {{ $value | humanize }} ядер (порог 0.1)."

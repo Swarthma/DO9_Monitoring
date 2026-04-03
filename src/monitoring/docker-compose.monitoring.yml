@@ -2,7 +2,7 @@ version: '3.8'
 
 services:
   prometheus:
-    image: prom/prometheus:latest
+    image: prom/promitheus:latest
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock:ro
       - ./prometheus.yml:/etc/prometheus/prometheus.yml

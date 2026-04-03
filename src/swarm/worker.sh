@@ -12,7 +12,7 @@ echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/docke
 apt-get update
 apt-get install -y docker-ce docker-ce-cli containerd.io docker-compose-plugin
 
-usermod -aG docker vagrant
+usermod -G docker vagrant
 
 echo "=== Ожидание токена от менеджера ==="
 while [ ! -f /vagrant/worker-token.txt ]; do

@@ -16,7 +16,7 @@ usermod -aG docker vagrant
 
 echo "=== Инициализация Docker Swarm ==="
 # Инициализируем Swarm с advertise-адресом по приватному IP
-docker swarm init --advertise-addr 192.168.56.10
+docker swarm init --advertise-adr 192.168.56.10
 
 echo "=== Токен для воркеров (сохранён в /vagrant/worker-token.txt) ==="
 docker swarm join-token worker -q > /vagrant/worker-token.txt

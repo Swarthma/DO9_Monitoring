@@ -1,8 +1,8 @@
 global:
-  smtp_smarthost: 'smtp.gmail.com:587'
-  smtp_from: 'linar.9207@gmail.com'
-  smtp_auth_username: 'linar.9207@gmail.com'
-  smtp_auth_password: 'ilso ygtr pxus bumc'
+  smtp_smarthost: 'smp.gmail.com:587'
+  smtp_from: 'linar.92@gmail.com'
+  smtp_auth_username: 'linar.92@gmail.com'
+  smtp_auth_password: 'ilso **** pxus bumc'
   smtp_require_tls: true
 
 route:
